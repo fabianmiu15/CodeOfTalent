@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Code of Talent</title>
+    <link rel="stylesheet" href="main.css" />
+  </head>
+  <body>
+    <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+      <div class="login-card">
+        <form class="auth-form" id="loginForm">
+          <h1 id="loginTitle">Login</h1>
+          <p>Please enter your credentials</p>
+
+          <label class="login-field">
+            <span>Username</span>
+            <input
+              id="loginUsername"
+              name="username"
+              type="text"
+              placeholder="Username or e-mail"
+              autocomplete="username"
+              required
+            />
+          </label>
+
+          <label class="login-field">
+            <span>Password</span>
+            <input
+              id="loginPassword"
+              name="password"
+              type="password"
+              placeholder="Password"
+              autocomplete="current-password"
+              required
+            />
+          </label>
+
+          <a href="#" class="login-link" id="forgotPassword">Forgot password?</a>
+          <p class="form-message" id="loginMessage" aria-live="polite"></p>
+          <button class="primary-btn login-btn" type="submit">Login</button>
+
+          <div class="auth-footer">
+            <span>Don't have an account?</span>
+            <button class="link-button" type="button" data-auth-mode="register">Create account</button>
+          </div>
+        </form>
+
+        <form class="auth-form" id="registerForm" hidden>
+          <h1>Create account</h1>
+          <p>Your programs and profile will be saved to your account</p>
+
+          <label class="login-field">
+            <span>Full name</span>
+            <input id="registerFullName" type="text" placeholder="Full name" autocomplete="name" required />
+          </label>
+
+          <label class="login-field">
+            <span>Username</span>
+            <input id="registerUsername" type="text" placeholder="Username" autocomplete="username" required />
+          </label>
+
+          <label class="login-field">
+            <span>E-mail</span>
+            <input id="registerEmail" type="email" placeholder="E-mail" autocomplete="email" required />
+          </label>
+
+          <label class="login-field">
+            <span>Password</span>
+            <input id="registerPassword" type="password" placeholder="Password" autocomplete="new-password" required />
+          </label>
+
+          <label class="login-field">
+            <span>Confirm password</span>
+            <input
+              id="registerConfirmPassword"
+              type="password"
+              placeholder="Confirm password"
+              autocomplete="new-password"
+              required
+            />
+          </label>
+
+          <p class="form-message" id="registerMessage" aria-live="polite"></p>
+          <button class="primary-btn login-btn" type="submit">Create account</button>
+
+          <div class="auth-footer">
+            <span>Already have an account?</span>
+            <button class="link-button" type="button" data-auth-mode="login">Back to login</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <div class="app-shell" id="appShell" hidden>
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#programs" aria-label="Code of Talent home">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="cot_logo_icon_black.png" alt="" />
+          </span>
+          <span class="brand-name">Code of Talent</span>
+        </a>
+
+        <nav class="nav-list" aria-label="Sections">
+          <button class="nav-item" type="button" data-page-target="home">Home</button>
+          <button class="nav-item is-active" type="button" data-page-target="programs">Programs</button>
+          <button class="nav-item" type="button" data-page-target="participants">Participants</button>
+        </nav>
+      </aside>
+
+      <div class="workspace">
+        <header class="topbar">
+          <div class="topbar-actions">
+            <div class="account-menu" id="accountMenu">
+              <button
+                class="profile-trigger"
+                type="button"
+                id="profileTrigger"
+                aria-label="Open account menu"
+                aria-haspopup="true"
+                aria-expanded="false"
+              >
+                <span id="currentUserName">Account</span>
+                <img class="avatar-img" id="userAvatar" src="default_avatar.png" alt="Profile photo" />
+              </button>
+
+              <div class="account-dropdown" id="accountDropdown" role="menu" hidden>
+                <button type="button" id="accountProfileBtn" role="menuitem">Profile</button>
+                <button type="button" id="accountLogoutBtn" role="menuitem">Logout</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content">
+          <section class="page-panel" data-page="home" aria-labelledby="home-title">
+            <h1 id="home-title">Home</h1>
+
+            <div class="summary-grid">
+              <div class="summary-card">
+                <span>Current user</span>
+                <strong id="homeUserName">-</strong>
+              </div>
+              <div class="summary-card">
+                <span>Programs</span>
+                <strong id="homeProgramCount">0</strong>
+              </div>
+              <div class="summary-card">
+                <span>Participants</span>
+                <strong id="homeParticipantCount">0</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="page-panel is-active" data-page="programs" aria-labelledby="programs-title">
+            <div class="section-header">
+              <h1 id="programs-title">Learning</h1>
+              <button class="primary-btn" type="button" data-open-program-modal>Add new program</button>
+            </div>
+
+            <div class="program-grid" id="programGrid" aria-live="polite"></div>
+          </section>
+
+          <section class="page-panel" data-page="programDetail" aria-labelledby="program-detail-title">
+            <div class="section-header">
+              <h1 id="program-detail-title">Program page</h1>
+            </div>
+
+            <article class="program-detail-card">
+              <div class="program-detail-hero">
+                <div class="image-placeholder detail-image">Image placeholder</div>
+                <div class="program-detail-copy">
+                  <div class="detail-title-row">
+                    <h2 id="detailProgramTitle">Program Title</h2>
+                    <div class="detail-actions">
+                      <button class="primary-btn detail-edit-btn" type="button" id="detailEditProgramBtn">
+                        Edit
+                      </button>
+                      <button
+                        class="icon-action delete-program-btn"
+                        type="button"
+                        id="detailDeleteProgramBtn"
+                        aria-label="Delete program"
+                      >
+                        <img src="delete.jpeg" alt="" />
+                        <span class="visually-hidden">Delete program</span>
+                      </button>
+                    </div>
+                  </div>
+                  <p id="detailProgramDescription"></p>
+                </div>
+              </div>
+
+              <div class="lesson-row">
+                <div class="video-placeholder">Embedded video</div>
+                <div class="lesson-copy">
+                  <h3>Embeded video name</h3>
+                  <p>Description// What is the video about// What you learned from it</p>
+                </div>
+              </div>
+
+              <div class="lesson-row">
+                <div class="video-placeholder">Embedded video</div>
+                <div class="lesson-copy">
+                  <h3>Embeded video name</h3>
+                  <p>Description// What is the video about// What you learned from it</p>
+                </div>
+              </div>
+            </article>
+          </section>
+
+          <section class="page-panel" data-page="participants" aria-labelledby="participants-title">
+            <div class="section-header">
+              <h1 id="participants-title">Participants</h1>
+              <button class="primary-btn" type="button" id="addParticipantBtn">Add a participant</button>
+            </div>
+
+            <div class="table-card">
+              <table class="participants-table">
+                <thead>
+                  <tr>
+                    <th class="select-column" scope="col"></th>
+                    <th scope="col">Participant</th>
+                    <th scope="col">E-mail</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Invited Status</th>
+                    <th class="actions-column" scope="col"></th>
+                  </tr>
+                </thead>
+                <tbody id="participantsBody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="page-panel" data-page="profile" aria-labelledby="profile-title">
+            <div class="section-header">
+              <h1 id="profile-title">Profile</h1>
+            </div>
+
+            <form class="profile-card" id="profileForm">
+              <div class="profile-avatar-editor">
+                <img
+                  class="profile-avatar-preview"
+                  id="profileAvatarPreview"
+                  src="default_avatar.png"
+                  alt="Profile photo preview"
+                />
+                <label class="secondary-btn avatar-upload-btn">
+                  Upload photo
+                  <input id="profileAvatarUpload" type="file" accept="image/*" />
+                </label>
+              </div>
+
+              <div class="profile-fields">
+                <label class="field">
+                  <span>Full name</span>
+                  <input id="profileFullName" type="text" autocomplete="name" required />
+                </label>
+
+                <label class="field">
+                  <span>Username</span>
+                  <input id="profileUsername" type="text" autocomplete="username" required />
+                </label>
+
+                <label class="field">
+                  <span>E-mail</span>
+                  <input id="profileEmail" type="email" autocomplete="email" required />
+                </label>
+
+                <label class="field">
+                  <span>New password</span>
+                  <input id="profilePassword" type="password" placeholder="Leave empty to keep current password" />
+                </label>
+
+                <div class="profile-stats">
+                  <span>Programs: <strong id="profileProgramCount">0</strong></span>
+                  <span>Participants: <strong id="profileParticipantCount">0</strong></span>
+                  <span>Created: <strong id="profileCreatedAt">-</strong></span>
+                </div>
+
+                <p class="form-message" id="profileMessage" aria-live="polite"></p>
+
+                <div class="profile-actions">
+                  <button class="primary-btn" type="submit">Save profile</button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="programModal" hidden>
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="programModalTitle"
+        aria-describedby="programModalHelp"
+      >
+        <button class="icon-btn close-btn" type="button" data-close-modal aria-label="Close modal">
+          <span aria-hidden="true"></span>
+        </button>
+
+        <form id="programForm" class="program-form">
+          <h2 id="programModalTitle">Add a new program</h2>
+
+          <label class="field">
+            <span>Program name</span>
+            <input
+              id="programName"
+              name="programName"
+              type="text"
+              placeholder="Enter the name of your program"
+              autocomplete="off"
+            />
+          </label>
+
+          <label class="field">
+            <span>Program description</span>
+            <span class="textarea-wrap">
+              <textarea
+                id="programDescription"
+                name="programDescription"
+                maxlength="1000"
+                placeholder="Program description"
+              ></textarea>
+              <span class="counter" id="descriptionCounter">1000</span>
+            </span>
+          </label>
+
+          <p id="programModalHelp" class="helper-text">Describe your program</p>
+
+          <div class="modal-actions">
+            <button class="primary-btn save-btn" type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="participantModal" hidden>
+      <div class="modal participant-modal" role="dialog" aria-modal="true" aria-labelledby="participantModalTitle">
+        <button class="icon-btn close-btn" type="button" data-close-participant-modal aria-label="Close modal">
+          <span aria-hidden="true"></span>
+        </button>
+
+        <form id="participantForm" class="program-form">
+          <h2 id="participantModalTitle">Add a participant</h2>
+
+          <label class="field">
+            <span>Participant name</span>
+            <input id="participantName" name="participantName" type="text" placeholder="Enter participant name" />
+          </label>
+
+          <label class="field">
+            <span>E-mail</span>
+            <input id="participantEmail" name="participantEmail" type="email" placeholder="user.test@codeoftalent.com" />
+          </label>
+
+          <div class="modal-actions">
+            <button class="primary-btn save-btn" type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <template id="programCardTemplate">
+      <article class="program-card">
+        <div class="image-placeholder">Image placeholder</div>
+        <h2></h2>
+        <p></p>
+        <div class="program-card-actions">
+          <button class="primary-btn open-program-btn" type="button">Open</button>
+          <button class="icon-action edit-program-btn" type="button" aria-label="Edit program">
+            <img src="edit.png" alt="" />
+            <span class="visually-hidden">Edit program</span>
+          </button>
+          <button class="icon-action delete-program-btn" type="button" aria-label="Delete program">
+            <img src="delete.jpeg" alt="" />
+            <span class="visually-hidden">Delete program</span>
+          </button>
+        </div>
+      </article>
+    </template>
+
+    <template id="participantRowTemplate">
+      <tr>
+        <td class="select-column">
+          <label class="checkbox-wrap">
+            <input type="checkbox" aria-label="Select participant" />
+            <span aria-hidden="true"></span>
+          </label>
+        </td>
+        <td>
+          <div class="participant-cell">
+            <span class="initials" aria-hidden="true"></span>
+            <span class="participant-name"></span>
+          </div>
+        </td>
+        <td class="participant-email"></td>
+        <td><span class="status-pill status-active"></span></td>
+        <td><span class="status-pill invite-pill"></span></td>
+        <td class="actions-column">
+          <div class="row-menu">
+            <button class="more-btn" type="button" aria-label="Open participant actions">
+              <span aria-hidden="true"></span>
+            </button>
+            <div class="menu-popover" role="menu" hidden>
+              <button type="button" role="menuitem">Remove participant</button>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </template>
+
+    <script src="index.js"></script>
+  </body>
+</html>

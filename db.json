@@ -1,0 +1,95 @@
+{
+  "users": [
+    {
+      "id": "user-1779285407739-c53d8d74b431b",
+      "fullName": "Georgian-Fabian Miu",
+      "username": "fabianmiu15",
+      "email": "miugeorgianfabian@gmail.com",
+      "password": "test",
+      "avatar": "default_avatar.png",
+      "programs": [
+        {
+          "title": "Drive Sales Performance",
+          "description": "We are challenging you to solve 8 missions related to leadership skills. It's simple!"
+        },
+        {
+          "title": "Drive Sales Performance",
+          "description": "We are challenging you to solve 8 missions related to leadership skills. It's simple!"
+        }
+      ],
+      "participants": [
+        {
+          "name": "Bernd Pfefferberg",
+          "initials": "BP",
+          "email": "user.test@codeoftalent.com",
+          "status": "Active",
+          "invited": "Invited"
+        },
+        {
+          "name": "Gaspar Antunes",
+          "initials": "GA",
+          "email": "user.test@codeoftalent.com",
+          "status": "Inactive",
+          "invited": "Not invited"
+        },
+        {
+          "name": "Gaspar Antunes",
+          "initials": "GA",
+          "email": "user.test@codeoftalent.com",
+          "status": "Active",
+          "invited": "Not invited"
+        },
+        {
+          "name": "Jarrett Cawsey",
+          "initials": "JG",
+          "email": "user.test@codeoftalent.com",
+          "status": "Active",
+          "invited": "Not invited"
+        },
+        {
+          "name": "Karlien Nijhuis",
+          "initials": "KN",
+          "email": "user.test@codeoftalent.com",
+          "status": "Active",
+          "invited": "Not invited"
+        },
+        {
+          "name": "Mo Chun",
+          "initials": "MC",
+          "email": "user.test@codeoftalent.com",
+          "status": "Active",
+          "invited": "Not invited"
+        },
+        {
+          "name": "Shirai Subaru",
+          "initials": "SS",
+          "email": "user.test@codeoftalent.com",
+          "status": "Active",
+          "invited": "Not invited"
+        },
+        {
+          "name": "Mo Chun",
+          "initials": "MC",
+          "email": "user.test@codeoftalent.com",
+          "status": "Active",
+          "invited": "Not invited"
+        },
+        {
+          "name": "Shirai Subaru",
+          "initials": "SS",
+          "email": "user.test@codeoftalent.com",
+          "status": "Active",
+          "invited": "Not invited"
+        },
+        {
+          "name": "Shirai Subaru",
+          "initials": "SS",
+          "email": "user.test@codeoftalent.com",
+          "status": "Active",
+          "invited": "Not invited"
+        }
+      ],
+      "createdAt": "2026-05-20T13:56:47.739Z"
+    }
+  ]
+}
